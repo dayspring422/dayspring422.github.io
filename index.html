@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dayspring Idahosa | Physics & Computation</title>
+<meta name="description" content="Dayspring Idahosa, Computer Science and Physics undergraduate at Stetson University. Research on collective cell mechanics, chaos-driven randomness, and nonlinear dynamics. Applying to PhD programs for Fall 2027.">
+<meta name="theme-color" content="#102e34">
+<meta property="og:title" content="Dayspring Idahosa | Physics & Computation">
+<meta property="og:description" content="Research on collective cell mechanics, chaos-driven randomness, and nonlinear dynamics. Computer Science & Physics, Stetson University.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dayspring422.github.io/">
+<meta property="og:image" content="https://dayspring422.github.io/images/share-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Libre+Caslon+Display&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="header">
+  <div class="header-inner">
+    <a class="wordmark" href="#top" aria-label="Dayspring Idahosa, back to top"><span class="monogram">di.</span><span class="wordmark-name">Dayspring Idahosa</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#research">Research</a>
+      <a href="#projects">Projects</a>
+      <a href="#background">Background</a>
+      <a href="#contact">Contact</a>
+      <a class="nav-cv" href="documents/dayspring-idahosa-cv.pdf">CV</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top" aria-labelledby="name">
+  <div class="hero-copy">
+    <p class="eyebrow">Computer Science &amp; Physics · Stetson University</p>
+    <h1 id="name">Dayspring <em>Idahosa</em></h1>
+    <p class="intro">I study how simple physical rules produce complex behavior, and how physical systems can compute, coordinate, and learn.</p>
+    <p class="bio">I work at the meeting point of nonlinear dynamics, mathematical modeling, and computation. I write down a model, work out what it predicts, and then check those predictions against simulation and data. Right now that means asking what makes embryonic tissue spread, and whether chaos can make a quantum random-number generator more random.</p>
+    <p class="status-line"><span class="dot" aria-hidden="true"></span>Applying to PhD programs for Fall 2027</p>
+    <div class="hero-actions">
+      <a class="button" href="#research">See my research</a>
+      <a class="button ghost" href="documents/dayspring-idahosa-cv.pdf">Academic CV <span class="tag">PDF</span></a>
+    </div>
+  </div>
+
+  <figure class="hero-figure">
+    <div class="figure-top"><span>Sensitive dependence</span><span>Fig. 01</span></div>
+    <canvas id="pendulum" width="1000" height="1000" role="img" aria-label="Two double pendulums that start almost identically and then diverge onto completely different paths"></canvas>
+    <div class="readout" aria-hidden="true"><span><i class="sw a"></i>Pendulum A</span><span><i class="sw b"></i>B (+0.001 rad)</span><span>t = <b id="pend-t">0.0 s</b></span><span>gap <b id="pend-d">0.00 L</b></span></div>
+    <figcaption>
+      <p>Same rules, almost the same start. <em>Completely different futures.</em></p>
+      <small>Two double pendulums, integrated live in your browser. For the first few seconds they move as one, then they split apart. Two of my projects are built on this behavior. <button class="restart" type="button" id="restart">Run it again</button></small>
+    </figcaption>
+  </figure>
+</section>
+
+<div class="facts" aria-label="At a glance">
+  <div><span>Degree</span><p>B.S. Computer Science &amp; Physics, expected May 2027</p></div>
+  <div><span>Honors</span><p>Presidential Fellow · International Merit Scholar</p></div>
+  <div><span>Interests</span><p>Nonlinear dynamics · How networks compute and learn · Learning and control in physical systems</p></div>
+</div>
+
+<section class="section" id="research" aria-labelledby="research-title">
+  <div class="section-head">
+    <p class="eyebrow">01 / Research</p>
+    <h2 id="research-title">Current and recent <em>research</em></h2>
+  </div>
+
+  <!-- Project 1 -->
+  <article class="study">
+    <div class="study-meta">
+      <span class="index">01</span>
+      <span class="date">Jun 2026 – present</span>
+      <span class="pill live">Ongoing · Senior research</span>
+      <p class="people">Advisor<br><strong>Dr. Holley E. Lynch</strong></p>
+    </div>
+    <div class="study-body">
+      <p class="field">Computational physics · Collective cell motion</p>
+      <h3>Is alignment enough to spread a tissue?</h3>
+      <p class="subtitle">Mechanics of collective cell motion in axolotl epiboly</p>
+      <p>Early in development, a sheet of cells spreads over the axolotl embryo in a process called epiboly. Thousands of cells move together, but it isn't clear what coordinates them. The classic Vicsek model shows that a simple rule, "turn toward your neighbors' average heading," is enough to make a crowd move as one. Tissue isn't a flock, though: neighboring cells push and pull on each other, and that stress takes time to relax.</p>
+      <p>My question is whether alignment alone can explain the spreading we see in Dr. Lynch's explant experiments, or whether the model also needs force transmission and mechanical memory between cells. I model each cell individually instead of treating the tissue as a continuous sheet, so I can see which cell-scale rule is doing the work.</p>
+
+      <div class="two-col">
+        <div>
+          <h4>Built so far</h4>
+          <ul>
+            <li>A Vicsek baseline that reproduces the disorder-to-order transition, with a Streamlit app for parameter sweeps and animation.</li>
+            <li>A tissue-like geometry: neighbors from Delaunay/Voronoi tessellation, minimum spacing between cell centers, and open boundaries.</li>
+            <li>An image-analysis tool, co-developed for the lab, that measures cell area, circularity, and density from the lab's microscopy images and spreadsheets. Its output sets the simulations' starting parameters and is what the models are tested against.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>In progress</h4>
+          <ul>
+            <li>A dashpot-coupled model where neighbors exert viscous forces on each other. With force alone, cells spun in place and the tissue didn't spread. When each cell also keeps its own velocity, the model starts to produce spreading.</li>
+            <li>Now adding Maxwell viscoelasticity: forces that relax over a time τ = μ/E.</li>
+            <li>Then fitting every model to tracked explant trajectories, using alignment, mean-squared displacement, and spreading rate.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="links">
+        <a class="text-link" href="documents/dayspring-idahosa-research-proposal.pdf">Read the research proposal <span class="tag">PDF · 10 pp</span></a>
+      </div>
+    </div>
+
+    <figure class="demo">
+      <div class="demo-top"><span>Try the baseline</span><span>Interactive</span></div>
+      <canvas id="vicsek" width="640" height="640" role="img" aria-label="Interactive Vicsek model simulation"></canvas>
+      <div class="demo-side">
+        <div class="demo-controls">
+          <label for="noise">Noise η <output id="noise-out">0.30</output></label>
+          <input id="noise" type="range" min="0" max="1" step="0.01" value="0.3">
+          <div class="order"><span>Order φ</span><div class="meter"><div id="phi-bar"></div></div><output id="phi-out">0.00</output></div>
+          <div class="presets">
+            <button type="button" data-noise="0.1">Low noise</button>
+            <button type="button" data-noise="0.55">Near the transition</button>
+            <button type="button" data-noise="0.95">High noise</button>
+            <button type="button" id="vicsek-reset">Scramble</button>
+          </div>
+        </div>
+        <figcaption>The standard Vicsek model, which my project starts from, running in your browser. Each arrow turns toward the average heading of its neighbors, plus some random noise. At low noise the whole crowd locks into one direction (φ → 1). At high noise the order falls apart. My models keep this rule and add forces between neighboring cells.</figcaption>
+      </div>
+    </figure>
+  </article>
+
+  <!-- Project 2 -->
+  <article class="study">
+    <div class="study-meta">
+      <span class="index">02</span>
+      <span class="date">Dec 2025 – Sep 2026</span>
+      <span class="pill">Manuscript in preparation</span>
+      <p class="people">Mentors<br><strong>Dr. Kevin Riggs</strong><br><strong>Dr. Basar Koc</strong></p>
+      <p class="people">Co-first author<br><strong>Benjamin Davis</strong></p>
+    </div>
+    <div class="study-body">
+      <p class="field">Nonlinear dynamics · Quantum information</p>
+      <h3>Does chaos make a qubit more random?</h3>
+      <p class="subtitle">Semiclassical hybrid random-number generation with a chaotically driven qubit</p>
+      <p>Quantum measurement is a natural source of randomness, but real quantum devices are noisy and slightly biased. Chaotic systems look random but are deterministic. A tempting idea is to combine them: let a chaotic double pendulum drive a qubit, and hope the chaos covers the hardware's imperfections.</p>
+      <p>Ben and I proposed this question ourselves and recruited our faculty mentors. I derived and numerically solved the coupled pendulum–qubit equations, confirmed the pendulum was genuinely chaotic, and then traced where the output's randomness actually comes from.</p>
+
+      <div class="results" aria-label="Key results">
+        <div><strong>15 / 15</strong><span>NIST SP 800-22 tests passed by the conditioned output</span></div>
+        <div><strong>≈ 0.997</strong><span>estimated min-entropy per bit</span></div>
+        <div><strong>No gain</strong><span>from chaos: a constant drive of equal strength was as random or more</span></div>
+      </div>
+
+      <p>The generator works, but the chaos doesn't help. Under every condition we tested, a plain constant drive produced output at least as random as the chaotic one. The bias that remains doesn't track how chaotic the pendulum is (Lyapunov exponent, ρ = 0.19). It tracks how long the pendulum's drive lingers near zero (ρ = 0.77). Complicated trajectories don't by themselves produce better randomness, and we can point to the mechanism. Since then, the group has built an instrumented physical pendulum for experiments.</p>
+    </div>
+
+    <figure class="viewer" data-viewer>
+      <div class="viewer-tabs" role="tablist" aria-label="Figures from the manuscript">
+        <button role="tab" aria-selected="true" data-tab="0">The chaos</button>
+        <button role="tab" aria-selected="false" data-tab="1">The mechanism</button>
+        <button role="tab" aria-selected="false" data-tab="2">Robustness</button>
+      </div>
+      <div class="viewer-panel" data-panel="0">
+        <img src="images/rng-chaos.webp" width="1420" height="1040" loading="lazy" alt="Phase-space projections and Poincaré sections of the double pendulum: the chaotic operating condition scatters points across a broad region, while a near-regular state traces closed curves.">
+        <p>The driver. In the operating condition (a, b), the pendulum's Poincaré section fills a broad region, which is a signature of chaos. A near-regular state (c, d) traces clean closed curves by comparison.</p>
+      </div>
+      <div class="viewer-panel" data-panel="1" hidden>
+        <img src="images/rng-mechanism.webp" width="1400" height="966" loading="lazy" alt="Comparison of constant and chaotic drives: drive signal, qubit excitation probability, and entropy reduction versus Lyapunov estimate and time near zero drive.">
+        <p>Where the bias comes from. A chaotic drive (orange) makes the qubit's excitation probability wander around ½ (a, b). The lost entropy barely correlates with the Lyapunov estimate (c) but follows the time the drive spends near zero (d). As coupling increases, the constant drive gets much closer to one full bit (e).</p>
+      </div>
+      <div class="viewer-panel" data-panel="2" hidden>
+        <img src="images/rng-entropy.webp" width="1300" height="707" loading="lazy" alt="Model entropy and predictor advantage for constant and chaotic drives under several hardware imperfections.">
+        <p>Under realistic imperfections (drive disturbance, readout drift, weaker coupling), the chaotic drive never beats the constant one on entropy (a), and at weak coupling it leaves more structure that a predictor can exploit (b).</p>
+      </div>
+      <figcaption class="viewer-credit">Figures from the manuscript in preparation, with Benjamin Davis.</figcaption>
+    </figure>
+  </article>
+
+  <!-- Project 3 -->
+  <article class="study compact">
+    <div class="study-meta">
+      <span class="index">03</span>
+      <span class="date">Nov 2026 – present</span>
+      <span class="pill live">Just started</span>
+      <p class="people">Mentor<br><strong>Dr. Basar Koc</strong></p>
+    </div>
+    <div class="study-body">
+      <p class="field">Nonlinear dynamics · Information security</p>
+      <h3>Chaotic dynamics for digital watermarking</h3>
+      <p>A double pendulum is deterministic: the same starting angles always produce the same path. Change them slightly, though, and the path diverges completely. That combination is useful for watermarking. A secret key can set the initial conditions, and the resulting trajectory becomes a pattern only the key holder can reproduce. I'm designing ways to embed and detect these patterns, and testing them for image fidelity, detectability, numerical reproducibility across machines, and robustness compared with ordinary pseudorandom watermarks.</p>
+    </div>
+  </article>
+</section>
+
+<section class="direction" aria-labelledby="direction-title">
+  <div class="direction-inner">
+    <div>
+      <p class="eyebrow">Looking ahead / PhD</p>
+      <h2 id="direction-title">Physics gives me the questions. <em>Mathematics and computation let me answer them.</em></h2>
+    </div>
+    <div class="direction-body">
+      <p>Both of my main projects ask the same thing in different settings: when many simple parts interact, what does the whole system actually do, and which ingredient is responsible? In graduate school I want to ask that question about systems that process information, such as networks of interacting units, physical or biological, that compute and learn. I also want to study how to analyze and control them.</p>
+      <p>I care about models I can reason about mathematically, not only simulate, and about testing them against real data.</p>
+      <ul class="chips">
+        <li>Nonlinear dynamics &amp; chaos</li>
+        <li>Computation in physical systems</li>
+        <li>Learning &amp; control in dynamical systems</li>
+        <li>Quantum information</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="projects" aria-labelledby="projects-title">
+  <div class="section-head">
+    <p class="eyebrow">02 / Projects</p>
+    <h2 id="projects-title">Things I've <em>built</em></h2>
+  </div>
+
+  <article class="feature">
+    <a class="feature-img" href="https://dayspring422.github.io/fdtd-wave-lab/" aria-label="Open FDTD Wave Lab">
+      <img src="images/fdtd-double-slit.webp" width="1400" height="789" loading="lazy" alt="FDTD Wave Lab simulation of a plane wave passing through a double slit and forming an interference pattern">
+    </a>
+    <div class="feature-body">
+      <p class="field">Computational electromagnetics · Oct 2026</p>
+      <h3>FDTD Wave Lab</h3>
+      <p>A browser-based solver for Maxwell's equations. Click to add sources, draw conductors and glass, and watch waves interfere, refract, and focus. It uses the Yee finite-difference scheme with a split-field absorbing boundary (PML). I validated it against theory rather than trusting the pictures:</p>
+      <ul class="stats">
+        <li><strong>0.086%</strong> phase-velocity error at 24 cells per wavelength</li>
+        <li><strong>≈ 2nd order</strong> convergence, as the scheme predicts</li>
+        <li><strong>−99.4 dB</strong> reflection from the absorbing boundary's corner</li>
+      </ul>
+      <p class="small">The refraction preset measures the bent angle directly from the simulated field and compares it with Snell's law, which appears nowhere in the code.</p>
+      <div class="links">
+        <a class="text-link" href="https://dayspring422.github.io/fdtd-wave-lab/">Open the live demo <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href="https://github.com/dayspring422/fdtd-wave-lab">Source code <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </article>
+
+  <div class="cards">
+    <article class="card">
+      <p class="field">Algorithms · Fall 2026 · In progress</p>
+      <h3>Who counts as a neighbor?</h3>
+      <p>In the Vicsek model, "neighbors" can mean everyone within a fixed radius or each agent's k nearest. That choice changes the interaction graph, and with it the flock's coordination. I'm comparing both rules, plus the cost of finding neighbors with naive search, cell lists, and k-d trees, in theory and in measured runtime.</p>
+    </article>
+    <article class="card">
+      <p class="field">On-device machine learning · 2025</p>
+      <h3>Picsaviour</h3>
+      <p>An iOS app that finds your blurry, dark, noisy, or blocked photos without sending anything off the phone. I labeled 12,000 images and fine-tuned a small vision transformer, reaching 94.2% test accuracy (vs. 78.6% for CLIP zero-shot) and 9.8 ms per image on an iPhone. It reached 150+ TestFlight users.</p>
+    </article>
+    <article class="card">
+      <p class="field">Control · Evolutionary computation</p>
+      <h3>A car that learns to drive</h3>
+      <p>A simulated car with distance sensors and a neural network I wrote from scratch, with no ML library. Instead of gradient descent, a genetic algorithm breeds better controllers, ranked by how far and how reliably each one drives. The simulation includes vehicle kinematics, sensor noise, and closed-loop feedback.</p>
+    </article>
+  </div>
+</section>
+
+<section class="section" id="background" aria-labelledby="background-title">
+  <div class="section-head">
+    <p class="eyebrow">03 / Background</p>
+    <h2 id="background-title">Experience &amp; <em>recognition</em></h2>
+  </div>
+  <div class="bg-grid">
+    <div class="timeline">
+      <article>
+        <p class="date">Aug 2023 – May 2027 (expected)</p>
+        <h3>Stetson University</h3>
+        <p>B.S. Computer Science and Physics, double major</p>
+        <p class="muted">Coursework includes Mechanics, Mathematical Methods, Modern Physics, Electricity &amp; Magnetism, Algorithm Analysis, and Computer Organization.</p>
+      </article>
+      <article>
+        <p class="date">Oct 2024 – present</p>
+        <h3>Office of Faculty Engagement, Office of the Provost</h3>
+        <p>Student Research Assistant &amp; Intern</p>
+        <p class="muted">I build the Python/SQL data workflows and Power BI reports the office uses to track faculty scholarship, sabbaticals, and awards, and I build its web pages. I also interview faculty and write about their work, including two forthcoming features for <em>Stetson Magazine</em>.</p>
+      </article>
+      <article>
+        <p class="date">May – Aug 2024</p>
+        <h3>Lena Africa</h3>
+        <p>Software Development Engineer Intern · Remote</p>
+        <p class="muted">Built a Flutter app that stores course material offline for students with unreliable internet, cutting load times by about 40% on low-end phones. I also built Django, PostgreSQL, and Redis back-end services. The app is now used by students and faculty in under-resourced regions.</p>
+      </article>
+    </div>
+    <aside class="honors">
+      <h3>Honors &amp; activities</h3>
+      <ul>
+        <li><strong>Presidential Fellows Scholarship</strong><span>Full-tuition merit award, Stetson University, 2023–2027</span></li>
+        <li><strong>International Merit Scholarship</strong><span>Stetson University</span></li>
+        <li><strong>Presidential Exploration Research Award</strong><span>Stetson University</span></li>
+        <li><strong>Caltech CAPP mentee</strong><span>Accountability Partners Program, 2026</span></li>
+        <li><strong>ICPC North America South</strong><span>Division II, 2025</span></li>
+        <li><strong>IBM Quantum Qiskit Certification</strong><span>2023</span></li>
+        <li><strong>Co-founder, International Student Organization</strong><span>Stetson University, 2023</span></li>
+        <li><strong>Science outreach presenter</strong><span>STEAM Festival, Gillespie Museum, 2026</span></li>
+      </ul>
+      <h3 class="skills-title">Tools</h3>
+      <p class="muted">Python (NumPy, SciPy, Pandas), C++, MATLAB, Mathematica, Qiskit, PyTorch, LabVIEW, Java, JavaScript, Swift, SQL, Git, LaTeX</p>
+    </aside>
+  </div>
+</section>
+
+<section class="contact" id="contact" aria-labelledby="contact-title">
+  <div class="contact-inner">
+    <div>
+      <p class="eyebrow">04 / Contact</p>
+      <h2 id="contact-title">Let's talk research.</h2>
+      <p>I'm always glad to hear from faculty, researchers, and students working on related problems.</p>
+      <a class="contact-email" href="mailto:didahosa@stetson.edu">didahosa@stetson.edu</a>
+    </div>
+    <div class="contact-links">
+      <a href="documents/dayspring-idahosa-cv.pdf">Academic CV <span>PDF ↗</span></a>
+      <a href="https://github.com/dayspring422">GitHub <span>↗</span></a>
+      <a href="https://www.linkedin.com/in/dayspringid/">LinkedIn <span>↗</span></a>
+      <a href="documents/dayspring-idahosa-research-proposal.pdf">Senior research proposal <span>PDF ↗</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Dayspring Idahosa</span>
+  <span>Stetson University · DeLand, Florida</span>
+  <span>Updated November 2026</span>
+</footer>
+
+</main>
+<script src="script.js"></script>
+</body>
+</html>
